@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dias de coleta</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      margin: 0;
+    }
+
+    header, footer {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #fcfdfc;
+    }
+
+    .card {
+      background: #fafcfa;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .card-content {
+      display: none;
+      padding: 15px;
+      background: #fafafa;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .card.active .card-content {
+      display: block;
+    }
+
+    /* Botão voltar */
+    .btn-voltar {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 16px;
+      background: #1e6f50;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn-voltar:hover {
+      background: #2ca36f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dias de coleta</h1>
+  </header>
+
+  <main>
+    <section id="coleta">
+      
+      <div class="card">
+        <div class="card-header">Segunda-feira</div>
+        <div class="card-content">
+          Fátima, Monza, Rio Verde e Campo Pequeno: Jardim: Santa Úrsula, Ana Terra, Monza, Ouro Verde, Modelo, das Andorinhas, Rio Verde, Jalisco, Nossa, Sr.ª de Fátima, São Lucas, Mirante das Estrelas, Santa Cândida, Brasília. Vila: Alto Da Cruz I, II e III, São Pedro, Santa Rita, Guarany, Santa Clara, Gorski. Planta: Santo Agostinho, Vila Nova, Gregório Naldony. Guarani e Atuba: Jardim: Planalto, Alvorada, Quitandinha, Loanda, Las Palmas, Central, Graciosa.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Terça-feira</div>
+        <div class="card-content">
+          São Gabriel: Rua Jacob Bertolin, Leopoldo Appel, João Dalazuana e Rafael F. Greca. Jardim Araguaia, São Gabriel, Marajó, Bela Vista II. Parque São Domingos. Planta Cristóvão Colombo, Campo Pequeno. Vila Marcelina. Itajacuru: R. Aristides Jordão, Pe. Domingos Marini, Antonio Chemin. São João: R. Orlando Ceccon até a R. Aristides Jordão, Acesso Santa Gema. Águas Fervidas, Butiatumirin, Sapopema, Serrinha, Poço Negro, Bacaetava, Uvaranal, Campestre, Boicininga. São Dimas: Vl. Florestal Grajaú e Casa Branca. Jd. Monte Castelo, Vale das Flores, das Violetas. Das Graças: Jd. Samambaia, Guaruja, Viviane, das Graças e Aurora. Vl. Augusta, Cordeiro. Guaraituba: Pq. Ind Guaraituba I e II. Pl. Rosimeri Galvão, Vl. São Paulo, Jd. Bela Vista.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Quarta-feira</div>
+        <div class="card-content">
+          Campo Pequeno e São Gabriel e Monza: Jardim: Araguaia, São Gabriel, Bela Vista II, Marajó, Videira, Ana Terra, Santa Helena, Juruá, Curitiba. Vila: Marcelina, Vale Verde, São Gabriel. Planta: Campo Pequeno, Guaraituba, Cristóvão Colombo. Parque São Domingos. São Dimas: Vila Florestal Grajaú, Casa Branca, Vale das Flores, das Violetas. Jardim Monte Castelo. Das Graças: Jardim Samambaia, Guarujá, Viviane, das Graças, Aurora. Vila Augusta, Cordeiro. Guaraituba: Pq. Ind Guaraituba I e II, Pl. Rosimeri Galvão, Vl. São Paulo, Jd. Bela Vista, Osasco. Roça Grande: Jardim: Arapongas, Esperança, Esplanada, Santa Fé, Solimões, Itambé, Curitibano, Guaíra, Novo Horizonte, Ns Da Penha, Moinho Velho, Colômbia, Esmeralda, Valdivia, Eldorado, Augusto, do Contorno, Guadalajara I e II, Carvalho, das Flores. Vila: Santa Maria, Planta: Santa Cândida, Santa Maria, João Paulo I.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Quinta-feira</div>
+        <div class="card-content">
+          Faria e Rincão: Centro Industrial Belo Rincão, Jardim Belo Rincão. Bairros Mauá e Canguiri: Vila Maria Ignacia, Santa Catarina, Igasa, Zumbi, Maria do Jordão, Luiz Baron, Santa Rita, Maria Jordão, Miracema, Yara, Atuba. Jardim: Santa Mônica, Belo Rincão, Palmares, Paraná, Abigail, Rosa Elena. Centro Ind. Mauá, Planta Folloni, Boros, Walfrido do Rosário. Centro Empresarial Graciosa. Guarani, Palmital e Atuba: Planta Teixeira de Lara, Jardim Milena, Parque Verde Eucaliptos II. Vila: Petrópolis, Witt.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Sexta-feira</div>
+        <div class="card-content">
+          Arruda, Embu, Roça Grande, Colônia Antonio Prado: Jardim Ana Rosa I e II, Monte Tabor, Georgina, Santa Tereza, Santa Cruz, Taiara, Matutina, Mediterrâneo, Romana, Del Rey, Macaé, São Marcos. Parque Embu. Centro, Guabirobal, Boicininga, Butiatumirim, Sapopema: Jardim Dom Fernando, Florença, Curitiba I. Planta Nodari, Luiz Pavin, Napoli, Agostinho Boot, Busato, São Venâncio. São Gabriel: Jardim São Sebastião, Uirapuru, Monte Líbano, das Oliveiras. Planta Bom Jesus, São Gabriel, Redentor, São Nicolau, Vila Santa Helena. Maracanã, Guarani e Atuba: Vila Maracanã, Guarani, Atuba. Jardim Campo Alto, Vl. Atuba.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Sábado</div>
+        <div class="card-content">
+          São João, Ribeirão das Onças, Capivari, Santa Gema, Imbuial, Itajacuru, Roseira. Palmital, São Dimas, Parque dos Lagos: Jardim: Cristina I, Guaraituba (R. Campo Mourão à R. Campo do Tenente), Parque dos Lagos. Maracanã e Guaraituba: Jardim Bandeirantes I e II, Palmital, Eucaliptos. Planta Adriana, Sofia Helena. Santa Terezinha: Parque Residencial Santa Terezinha I e II.
+        </div>
+      </div>
+
+      <!-- Botão voltar em card -->
+      <div class="card">
+        <div class="card-content" style="display: block; text-align: center;">
+          <a href="index.html" class="btn-voltar">← Voltar para página inicial</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="card">
+    <p>Prefeitura de Colombo – Secretaria de Meio Ambiente</p>
+  </footer>
+
+  <script>
+    // Faz os cards abrirem e fecharem ao clique
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+      const header = card.querySelector('.card-header');
+      if (header) {
+        header.addEventListener('click', () => {
+          card.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

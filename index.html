@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Descarte Consciente | Mapa de Locais</title>
+
+  <!-- Leaflet (mapa) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <style>
+    :root{
+      --verde:#135c40;
+      --verde-2:#356953;
+      --bg:#eef6ea;
+      --texto:#153629;
+      --claro:#ffffff;
+      --cinza:#e6efe4;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0; font-family:Arial, Helvetica, sans-serif;
+      color:var(--texto); background:var(--bg);
+    }
+
+    /* Ajuste do header usando flexbox */
+    header{
+      background:linear-gradient(90deg, var(--verde) 0%, var(--verde-2) 100%);
+      color:var(--claro);
+      padding:24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Logo e título juntos */
+    .logo-titulo {
+      display: flex;
+      align-items: center;
+      flex: 1 1 300px;
+      min-width: 250px;
+    }
+
+    .logo-titulo img {
+      width: 150px;
+      margin-right: 10px;
+      vertical-align: middle;
+      /* remove float */
+      float: none;
+    }
+
+    .logo-titulo h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      /* Alinha o texto à direita */
+      text-align: right;
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    /* Navegação */
+    nav {
+      flex: 1 1 300px;
+      text-align: right;
+      min-width: 200px;
+    }
+    nav a {
+      color:#eafff2;
+      margin-left:16px;
+      text-decoration:none;
+      font-weight:600;
+      white-space: nowrap;
+    }
+    nav a:hover {
+      text-decoration:underline;
+    }
+
+    .card{
+      background:var(--claro); border-radius:16px; padding:20px;
+      margin:16px auto; max-width:1100px;
+      box-shadow:0 4px 8px rgba(0,0,0,.06); border:1px solid var(--cinza);
+    }
+    #mapa{ height:420px; width:100%; border-radius:14px; border:1px solid var(--cinza); }
+
+    /* Responsividade */
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        text-align: left;
+        margin-top: 12px;
+        width: 100%;
+      }
+      .logo-titulo h1 {
+        text-align: left;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-titulo">
+    <img src="simbolu-removebg-preview.png" alt="Reciclagem" />
+    <h1>Descarte Consciente – Colombo/PR</h1>
+  </div>
+  <nav>
+    <a href="reciclagem.html">O que é reciclável?</a>
+    <a href="coleta.html">Dias de coleta</a>
+    <a href="materiais.html">Materiais Grandes</a>
+  </nav>
+</header>
+
+<section class="card">
+  <h2>Por que fazer descarte correto do lixo? </h2>
+  <p>Fazer o descarte correto do lixo é essencial para proteger o meio ambiente e a saúde pública. Quando resíduos são descartados adequadamente, evitamos a contaminação do solo, da água e do ar, preservando os recursos naturais. A correta separação do lixo facilita a reciclagem, reduzindo a quantidade de resíduos enviados aos aterros e promovendo a reutilização de materiais. Além disso, evita a proliferação de pragas e vetores de doenças, como ratos e mosquitos, que podem causar sérios problemas de saúde. Contribuir para um ambiente mais limpo e sustentável é uma responsabilidade de todos, garantindo uma melhor qualidade de vida para as futuras gerações.</p>
+  <p>A prefeitura pensando no meio ambiente, faz coletas coletivas e limpezas regularmente em terrenos com acúmulo de lixo provindo de descarte inadequado</p>
+  <ul>
+    <li>Separe recicláveis do lixo comum.</li>
+    <li>Lave embalagens sujas para não atrair animais.</li>
+    <li>Pilhas, baterias e eletrônicos precisam de pontos específicos.</li>
+  </ul>
+</section>
+
+<section id="mapa-section" class="card">
+  <h2>Mapa de locais de descarte</h2>
+  <div id="mapa"></div>
+</section>
+
+<section id="volumosos" class="card">
+  <h2>Agendamentos de materiais grandes </h2>
+  <p>Para materiais grandes é necessário <strong>agendar</strong> a coleta.</p>
+  <p><strong>Contato:</strong> (41) 3656-4849 ou (41) 98872-9734</p>
+</section>
+
+<footer class="card">
+  <p>Prefeitura de Colombo – Secretaria de Meio Ambiente</p>
+  <p>Site projeto da Rafaela </p>
+</footer>
+
+<script>
+  // Criar mapa centralizado em Colombo
+  const mapa = L.map('mapa').setView([-25.2925, -49.2265], 13);
+
+  // Camada do mapa
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(mapa);
+
+  // Pontos só em Colombo
+  const pontos = [
+    {
+      nome: 'PEV – Centro de Colombo',
+      lat: -25.2925, lng: -49.2265,
+      endereco: 'Rua XV de Novembro, 100 – Centro',
+      observacao: 'Entrega voluntária de recicláveis'
+    },
+    {
+      nome: 'Ecoponto Eletrônicos Colombo',
+      lat: -25.2980, lng: -49.2400,
+      endereco: 'Av. João Batista Lovato, 500 – Centro',
+      observacao: 'Computadores, cabos, pequenos eletros'
+    }
+  ];
+
+  pontos.forEach(p => {
+    L.marker([p.lat, p.lng])
+      .addTo(mapa)
+      .bindPopup(`<strong>${p.nome}</strong><br>${p.endereco}<br>${p.observacao}`);
+  });
+</script>
+
+</body>
+</html>
+
+
